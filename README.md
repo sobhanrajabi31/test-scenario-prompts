@@ -6,7 +6,7 @@
 
 **یک پرامپت که هر کدبیسی را به یک سند تست دستی کامل و تعاملی تبدیل می‌کند.**
 
-فایل‌های سورس را می‌دهی، یک فایل HTML مستقل تحویل می‌گیری — صدها تست قابل‌قضاوت،
+فایل‌های سورس را می‌دهی، یک فایل HTML مستقل تحویل می‌گیری — صدها تست قابل‌قضاوت به صورت عمل و انتظار،
 ثبت وضعیت، پیشرفت زنده، جستجو، فیلتر و ذخیره‌سازی. بدون build، بدون وابستگی.
 
 [![Prompt](https://img.shields.io/badge/type-LLM%20prompt-4c8dff?style=flat-square)](#)
@@ -16,6 +16,8 @@
 [![License](https://img.shields.io/badge/license-MIT-f85149?style=flat-square)](#license)
 
 **[English](./readme_en.md)** · **[فارسی](./readme.md)**
+
+<img width="1798" height="875" alt="screenshot2" src="https://github.com/user-attachments/assets/98686af0-10c5-4065-8fe0-b4e070f8589d" />
 
 </div>
 
