@@ -11,6 +11,8 @@
 
 پیش از اجرای این دستورات، مقادیر مشخص‌شده را تکمیل کنید. هر عبارتی که میان [~ و ~] قرار دارد، یک جای‌نگهدار (placeholder) است که باید جایگزین شود؛ سایر بخش‌ها دستورالعمل‌های ثابت هستند.
 
+صفحات با کمک هوش مصنوعی تولید شده است.
+
 [![Prompt](https://img.shields.io/badge/type-LLM%20prompt-4c8dff?style=flat-square)](#)
 [![Output](https://img.shields.io/badge/output-standalone%20HTML-2ea043?style=flat-square)](#)
 [![Deps](https://img.shields.io/badge/dependencies-zero-8b949e?style=flat-square)](#)
