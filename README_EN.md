@@ -444,7 +444,7 @@ Open the file, scroll to `SECTIONS` at the bottom, add one object. That constrai
 
 ## 📄 License
 
-MIT. Use it, fork it, sell what you build with it.
+MIT. Feel free to use it.
 
 <div align="center">
 <br>
