@@ -16,7 +16,7 @@ placeholder to be replaced; everything else is fixed instruction.
 [![Stack](https://img.shields.io/badge/stack-agnostic-d29922?style=flat-square)](#)
 [![License](https://img.shields.io/badge/license-MIT-f85149?style=flat-square)](#-license)
 
-**[English](./readme_en.md)** · **[فارسی](./readme.md)**
+**[English](./README_EN.md)** · **[فارسی](./README.md)**
 
 <img width="1798" height="875" alt="screenshot2" src="https://github.com/user-attachments/assets/98686af0-10c5-4065-8fe0-b4e070f8589d" />
 
