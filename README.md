@@ -592,7 +592,7 @@ const SECTIONS = [
 
 <h2 dir="rtl" id="license">📄 لایسنس</h2>
 
-<p dir="rtl">تحت لایسنس MIT. استفاده کن، فورک کن، و اگه خوشت اومد ستاره بزن.</p>
+<p dir="rtl">تحت لایسنس MIT. با خیال راحت استفاده کن.</p>
 
 <div align="center">
 <br>
