@@ -7,6 +7,9 @@
 Feed it your source files. Get back one standalone HTML file — hundreds of judgeable test cases in Action and Expected Result format,
 pass/fail tracking, live progress, search, filters, and persistence. No build step. No dependencies.
 
+Fill each marked value before running this prompts. Anything between [~ and ~] is a
+placeholder to be replaced; everything else is fixed instruction.
+
 [![Prompt](https://img.shields.io/badge/type-LLM%20prompt-4c8dff?style=flat-square)](#)
 [![Output](https://img.shields.io/badge/output-standalone%20HTML-2ea043?style=flat-square)](#)
 [![Deps](https://img.shields.io/badge/dependencies-zero-8b949e?style=flat-square)](#)
