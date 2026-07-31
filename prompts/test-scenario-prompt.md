@@ -2,9 +2,6 @@
 
 ## 0. Project profile
 
-Fill each marked value before running this prompt. Anything between [~ and ~] is a
-placeholder to be replaced; everything else is fixed instruction.
-
 - Target paths (files or folders to read): [~YOUR PROMPT~]
 - Project type: [~YOUR PROMPT~]
 - Backend stack: [~YOUR PROMPT~]
