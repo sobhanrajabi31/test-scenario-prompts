@@ -29,9 +29,6 @@ These docs and demos were created with AI assistance.
 <p align="center">
   <img src="./assets/screenshot-en-dark.png" alt="English dark-mode demo (catalog-service)" width="100%" />
 </p>
-<p align="center">
-  <img src="./assets/screenshot-fa-dark.png" alt="Persian RTL dark-mode demo (catalog-service)" width="100%" />
-</p>
 
 ---
 
