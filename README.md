@@ -24,6 +24,17 @@ These docs and demos were created with AI assistance.
 
 ---
 
+## 📸 ScreenShots
+
+<p align="center">
+  <img src="./assets/screenshot-en-dark.png" alt="English dark-mode demo (catalog-service)" width="100%" />
+</p>
+<p align="center">
+  <img src="./assets/screenshot-fa-dark.png" alt="Persian RTL dark-mode demo (catalog-service)" width="100%" />
+</p>
+
+---
+
 ## 📋 Table of contents
 
 - [What's new in v2](#-whats-new-in-v2)
@@ -82,6 +93,9 @@ This kit prevents all three by construction:
 
 ```text
 test-scenario-prompts/
+├── assets/
+│   ├── screenshot-en-dark.png               # English dark-mode screenshot
+│   └── screenshot-fa-dark.png               # Persian RTL dark-mode screenshot
 ├── prompts/
 │   ├── test-scenario-prompt.md              # EN base prompt
 │   ├── test-scenario-prompt-fa.md           # FA base prompt
