@@ -29,9 +29,6 @@
 <h2 dir="rtl" id="screenshots">📸 ScreenShots</h2>
 
 <p align="center">
-  <img src="./assets/screenshot-en-dark.png" alt="دموی انگلیسی در حالت دارک مود (catalog-service)" width="100%" />
-</p>
-<p align="center">
   <img src="./assets/screenshot-fa-dark.png" alt="دموی فارسی راست‌به‌چپ در حالت دارک مود (catalog-service)" width="100%" />
 </p>
 
