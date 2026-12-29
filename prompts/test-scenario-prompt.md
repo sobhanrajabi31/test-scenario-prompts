@@ -172,6 +172,10 @@ Embed a single JSON object inside `<script type="application/json" id="tsp-data"
   - Checks tables: `| ID | ✔ | Action | Expectation |` (or `Input`) with `[ ]` in the `✔` column. Reference tables keep their own columns.
   - Place row notes directly under the table as blockquotes: `> ℹ️ 1.2.4 — …` / `> ⚠️` / `> 🔒`.
 - **Source documents:** carry over every table, note, and code block. Any behavior from a source document not confirmed in code becomes a `decision` row.
+- **Design quality (no AI slop):** always use the kit's clean, ruled-ledger template without adding decorative bloat. Any customization, palette override, or standalone/Markdown presentation must stay restrained and intentional:
+  - Avoid generic SaaS rounded-card walls, identical drop shadows, radial gradient washes, and dot-grid backdrops.
+  - Avoid tracked-out ALL-CAPS eyebrows/labels, glowing pill badges, decorative emojis in UI chrome or headings, middle-dot metadata strings, and arrows tacked onto button text.
+  - Prefer crisp hairline rules, sentence-case typography, high-contrast restrained colors (at most 1–2 hex overrides in `meta.palette` taken from the project's own CSS), clear hierarchy, and motion only in direct response to user actions.
 
 ## H. Final check and report
 

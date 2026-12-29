@@ -1,15 +1,16 @@
 <div align="center">
 
-# 🧪 Test Scenario Prompts
+# 🧪 Test Scenario Book (Agent Skill & Prompts)
 
-### کیت پرامپت و قالب ساخت کتاب سناریوی تست دستی
+### اسکیل ایجنت (Agent Skill) و پرامپت‌های ساخت کتاب سناریوی تست دستی
 
-**هر کدبیسی را به یک کتاب سناریوی تست دستی آفلاین و تعاملی تبدیل کنید.**
+**هر کدبیسی را با یک Agent Skill (یا پرامپت‌های جایگزین برای ابزارهای بدون Skill) به یک کتاب سناریوی تست دستی آفلاین و تعاملی تبدیل کنید.**
 
-کد پروژه را به ایجنت هوش مصنوعی بدهید (یا از حالت `demo` استفاده کنید). ایجنت فقط یک بلوک JSON اعتبارسنجی‌شده داخل یک قالب HTML آماده و تست‌شده می‌نویسد — با سناریوهای قابل‌داوری **اقدام / انتظار**، پیشرفت زنده، جست‌وجو، فیلتر و ذخیره‌سازی وضعیت، بدون هیچ وابستگی.
+اسکیل را یک‌بار نصب کنید (یا در چت‌های ساده از پرامپت مستقل استفاده کنید)، کد پروژه را به ایجنت هوش مصنوعی بدهید (یا از حالت `demo` استفاده کنید). ایجنت فقط یک بلوک JSON اعتبارسنجی‌شده داخل یک قالب HTML آماده و تست‌شده می‌نویسد — با سناریوهای قابل‌داوری **اقدام / انتظار**، پیشرفت زنده، جست‌وجو، فیلتر و ذخیره‌سازی وضعیت، بدون هیچ وابستگی.
 
 این مستندات و دموها با کمک هوش مصنوعی تولید شده‌اند.
 
+[![Type](https://img.shields.io/badge/type-Agent%20Skill%20%2B%20Prompts-8957e5?style=flat-square)](#start)
 [![Version](https://img.shields.io/badge/version-2.0.0-4c8dff?style=flat-square)](./CHANGELOG.md)
 [![Output](https://img.shields.io/badge/output-standalone%20HTML%20%7C%20MD-2ea043?style=flat-square)](#what-is-in-the-kit)
 [![Deps](https://img.shields.io/badge/dependencies-zero-8b949e?style=flat-square)](#what-is-in-the-kit)
@@ -18,9 +19,10 @@
 
 **[English](./README.md)** · **[فارسی](./README_FA.md)**
 
-**مشاهده‌ی دموهای واقعی** (دانلود کنید و با دابل‌کلیک باز کنید):
+**وب‌سایت زنده:** [sobhanrajabi31.github.io/test-scenario-prompts](https://sobhanrajabi31.github.io/test-scenario-prompts/) ·
+**دموهای زنده** (دانلود کنید یا از طریق Pages باز کنید):
 [دموی انگلیسی تم تیره (`catalog-service-demo.en.html`)](./examples/catalog-service-demo.en.html) ·
-[دموی فارسی راست‌به‌چپ تم روشن (`catalog-service-demo.fa.html`)](./examples/catalog-service-demo.fa.html)
+[دموی فارسی راست‌به‌چپ (`catalog-service-demo.fa.html`)](./examples/catalog-service-demo.fa.html)
 
 </div>
 
@@ -63,11 +65,11 @@
 
 <div dir="rtl">
 <ul>
+<li>بسته‌بندی به‌صورت <b>Agent Skill</b> اجازه می‌دهد کیت را یک‌بار نصب و به‌سادگی فراخوانی کنید (پرامپت‌های مستقل برای ابزارهای بدون Skill حفظ شده‌اند).</li>
 <li>یک <b>قالب HTML آماده و واحد</b> مسئول رندر، مقابله با XSS، پشتیبانی RTL/LTR، ارقام فارسی، تم‌ها، جست‌وجو، فیلتر، ذخیره‌سازی و چاپ است.</li>
 <li>مدل فقط یک شیء JSON با <code>schema: 2</code> داخل <code>&lt;script type="application/json" id="tsp-data"&gt;</code> می‌نویسد.</li>
 <li>یک <b>اسکریپت اعتبارسنج پایتون</b> سلامت قالب، یکتا بودن شناسه‌ها، نقش‌های الزامی، عبارت‌های مبهم ممنوع و ارجاع‌های جدول خلاصه را بررسی می‌کند.</li>
 <li><b>پرامپت پیشرفته</b> از کاربر می‌پرسد کدام‌یک از ۵ قابلیت اختیاری فعال شوند (<code>source</code>، <code>priority</code>، <code>results</code>، <code>bugnotes</code>، <code>checklists</code>).</li>
-<li>بسته‌بندی به‌صورت <b>Agent Skill</b> اجازه می‌دهد کیت را یک‌بار نصب و به‌سادگی فراخوانی کنید.</li>
 </ul>
 </div>
 
@@ -113,17 +115,17 @@
 
 ```text
 test-scenario-prompts/
+├── .nojekyll                                # نشانگر استاتیک GitHub Pages
+├── index.html                               # صفحه‌ی اصلی GitHub Pages (EN/FA، تیره/روشن)
+├── site/
+│   ├── styles.css                           # استایل Blueprint و چیدمان واکنش‌گرا
+│   └── app.js                               # میز کار تعاملی، اعتبارسنج و تنظیم‌کننده
 ├── assets/
 │   ├── screenshot-en-dark.png               # اسکرین‌شات دارک مود انگلیسی
 │   └── screenshot-fa-dark.png               # اسکرین‌شات دارک مود فارسی (RTL)
-├── prompts/
-│   ├── test-scenario-prompt.md              # پرامپت پایه‌ی انگلیسی
-│   ├── test-scenario-prompt-fa.md           # پرامپت پایه‌ی فارسی
-│   ├── test-scenario-prompt-advanced.md     # پرامپت پیشرفته‌ی انگلیسی
-│   └── test-scenario-prompt-advanced-fa.md  # پرامپت پیشرفته‌ی فارسی
 ├── skills/
 │   └── test-scenario-book/
-│       ├── SKILL.md                         # نقطه‌ی ورود Agent Skill
+│       ├── SKILL.md                         # نقطه‌ی ورود Agent Skill (روش اصلی)
 │       ├── assets/
 │       │   └── scenarios.template.html      # تنها قالب HTML مستقل
 │       ├── scripts/
@@ -132,6 +134,11 @@ test-scenario-prompts/
 │           ├── rules.md                     # قواعد تولید (A–E, G, H)
 │           ├── data-format.md               # مشخصات schema: 2 و کلیدهای I18N.en
 │           └── checklists.md                # چک‌لیست API / موبایل / CLI / کتابخانه / صف / SSR
+├── prompts/                                 # پرامپت‌های جایگزین برای ابزارهای بدون Skill
+│   ├── test-scenario-prompt.md              # پرامپت پایه‌ی انگلیسی
+│   ├── test-scenario-prompt-fa.md           # پرامپت پایه‌ی فارسی
+│   ├── test-scenario-prompt-advanced.md     # پرامپت پیشرفته‌ی انگلیسی
+│   └── test-scenario-prompt-advanced-fa.md  # پرامپت پیشرفته‌ی فارسی
 ├── examples/
 │   ├── catalog-service-demo.en.html         # دموی کامل انگلیسی تم تیره (۱۱۳ تست)
 │   ├── catalog-service-demo.fa.html         # دموی کامل فارسی RTL تم روشن (۱۱۳ تست)
@@ -148,19 +155,27 @@ test-scenario-prompts/
 
 <div dir="rtl">
 <h3>روش ۱ — Agent Skill (پیشنهادی)</h3>
-<p>پوشه‌ی <code>skills/test-scenario-book/</code> را در مسیر مهارت‌های ایجنت خود کپی کنید:</p>
+<p>نصب با دستور چندسکویی Agent Skills CLI:</p>
+
+```bash
+npx skills add sobhanrajabi31/test-scenario-prompts --skill test-scenario-book
+```
+
+<p>یا پوشه‌ی <code>skills/test-scenario-book/</code> را دستی در مسیر مهارت‌های ایجنت خود کپی کنید:</p>
 <ul>
-<li><b>Antigravity (پروژه‌ای):</b> <code>.agents/skills/test-scenario-book/</code></li>
-<li><b>Antigravity (سراسری):</b> <code>~/.gemini/config/skills/test-scenario-book/</code></li>
-<li><b>Claude Code:</b> <code>.claude/skills/test-scenario-book/</code></li>
+<li><b>Antigravity:</b> <code>.agents/skills/test-scenario-book/</code> (سراسری: <code>~/.gemini/config/skills/test-scenario-book/</code>)</li>
+<li><b>Claude Code:</b> <code>.claude/skills/test-scenario-book/</code> (سراسری: <code>~/.claude/skills/test-scenario-book/</code>)</li>
+<li><b>Cursor:</b> <code>.cursor/skills/test-scenario-book/</code> (سراسری: <code>~/.cursor/skills/test-scenario-book/</code>)</li>
+<li><b>Codex:</b> <code>.agents/skills/test-scenario-book/</code> (سراسری: <code>~/.codex/skills/test-scenario-book/</code>)</li>
+<li><b>GitHub Copilot:</b> <code>.github/skills/test-scenario-book/</code></li>
 </ul>
 <p>سپس به ایجنت بگویید: «برای پوشه‌ی <code>src/auth/</code> کتاب سناریوی تست دستی بساز.» ایجنت پشته را تشخیص می‌دهد، گزینه‌های پیشرفته را می‌پرسد، JSON را داخل قالب قرار می‌دهد و <code>validate.py</code> را اجرا می‌کند.</p>
 
-<h3>روش ۲ — پرامپت پایه</h3>
-<p>فایل <a href="./prompts/test-scenario-prompt-fa.md">prompts/test-scenario-prompt-fa.md</a> (یا <a href="./prompts/test-scenario-prompt.md">نسخه‌ی انگلیسی</a>) را باز کنید، هر <code>&lt;&lt;FILL: …&gt;&gt;</code> را در بخش <code>PROFILE</code> پر کنید، مسیر قالب را به <code>skills/test-scenario-book/assets/scenarios.template.html</code> بدهید و داخل ایجنت بفرستید.</p>
+<h3>روش ۲ — پرامپت مستقل پایه (جایگزین بدون Skill)</h3>
+<p>برای محیط‌های چت یا ویرایشگرهایی که از Agent Skill پشتیبانی نمی‌کنند، فایل <a href="./prompts/test-scenario-prompt-fa.md">prompts/test-scenario-prompt-fa.md</a> (یا <a href="./prompts/test-scenario-prompt.md">نسخه‌ی انگلیسی</a>) را باز کنید، هر <code>&lt;&lt;FILL: …&gt;&gt;</code> را در بخش <code>PROFILE</code> پر کنید، مسیر قالب را به <code>skills/test-scenario-book/assets/scenarios.template.html</code> بدهید و داخل ایجنت بفرستید.</p>
 
-<h3>روش ۳ — پرامپت پیشرفته</h3>
-<p>از <a href="./prompts/test-scenario-prompt-advanced-fa.md">prompts/test-scenario-prompt-advanced-fa.md</a> (یا <a href="./prompts/test-scenario-prompt-advanced.md">نسخه‌ی انگلیسی</a>) استفاده کنید. وقتی <code>Advanced options</code> روی <code>ask</code> باشد، ایجنت پیش از خواندن کد یک سؤال چندانتخابی درباره‌ی ۵ قابلیت پیشرفته می‌پرسد.</p>
+<h3>روش ۳ — پرامپت مستقل پیشرفته (جایگزین بدون Skill)</h3>
+<p>در ابزارهای بدون پشتیبانی از Skill و وقتی ۵ قابلیت اختیاری را می‌خواهید، از <a href="./prompts/test-scenario-prompt-advanced-fa.md">prompts/test-scenario-prompt-advanced-fa.md</a> (یا <a href="./prompts/test-scenario-prompt-advanced.md">نسخه‌ی انگلیسی</a>) استفاده کنید. وقتی <code>Advanced options</code> روی <code>ask</code> باشد، ایجنت پیش از خواندن کد یک سؤال چندانتخابی درباره‌ی ۵ قابلیت پیشرفته می‌پرسد.</p>
 <p>نمونه‌ی یک پروفایل تکمیل‌شده را در <a href="./examples/filled-profile.example.md">examples/filled-profile.example.md</a> ببینید.</p>
 </div>
 

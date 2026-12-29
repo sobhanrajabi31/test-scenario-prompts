@@ -36,7 +36,7 @@ If the user skips or interactive questioning is unavailable, leave all 5 disable
 - If `checklists` was enabled, apply the matching sections from [references/checklists.md](./references/checklists.md).
 
 ### 4. Assemble the deliverable
-- For **`html`**: copy [assets/scenarios.template.html](./assets/scenarios.template.html) byte-for-byte to the output path and replace **only** the JSON inside `<script type="application/json" id="tsp-data">...</script>`. Never edit HTML, CSS, or renderer JavaScript.
+- For **`html`**: copy [assets/scenarios.template.html](./assets/scenarios.template.html) byte-for-byte to the output path and replace **only** the JSON inside `<script type="application/json" id="tsp-data">...</script>`. Never edit HTML, CSS, or renderer JavaScript, and keep any `meta.palette` overrides restrained (no AI slop — see [references/rules.md](./references/rules.md)).
 - For **`md`**: follow the Markdown delivery format in [references/rules.md](./references/rules.md).
 
 ### 5. Validate

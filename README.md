@@ -1,24 +1,26 @@
 <div align="center">
 
-# 🧪 Test Scenario Prompts
+# 🧪 Test Scenario Book (Agent Skill & Prompts)
 
-**Turn any codebase into an offline, interactive Manual QA Scenario Book.**
+**An Agent Skill — plus standalone fallback prompts — that turns any codebase into an offline, interactive Manual QA Scenario Book.**
 
-Point your AI coding agent at your source files (or use `demo` mode). It writes a validated JSON data block into a pre-built, tested HTML template — giving you judgeable **Action / Expectation** scenarios, live progress, search, filters, and persistent pass/fail tracking with zero dependencies.
+Install the skill once (or paste a standalone prompt in tools without Skill support). Point your AI coding agent at your source files (or use `demo` mode). It writes a validated JSON data block into a pre-built, tested HTML template — giving you judgeable **Action / Expectation** scenarios, live progress, search, filters, and persistent pass/fail tracking with zero dependencies.
 
 These docs and demos were created with AI assistance.
 
+[![Type](https://img.shields.io/badge/type-Agent%20Skill%20%2B%20Prompts-8957e5?style=flat-square)](#quick-start)
 [![Version](https://img.shields.io/badge/version-2.0.0-4c8dff?style=flat-square)](./CHANGELOG.md)
-[![Output](https://img.shields.io/badge/output-standalone%20HTML%20%7C%20MD-2ea043?style=flat-square)](#what-you-get)
+[![Output](https://img.shields.io/badge/output-standalone%20HTML%20%7C%20MD-2ea043?style=flat-square)](#what-is-in-the-kit)
 [![Deps](https://img.shields.io/badge/dependencies-zero-8b949e?style=flat-square)](#what-is-in-the-kit)
 [![Stack](https://img.shields.io/badge/stack-agnostic-d29922?style=flat-square)](#faq)
 [![License](https://img.shields.io/badge/license-MIT-f85149?style=flat-square)](#license)
 
 **[English](./README.md)** · **[فارسی](./README_FA.md)**
 
-**Try the live demos** (download and double-click):
+**Live site:** [sobhanrajabi31.github.io/test-scenario-prompts](https://sobhanrajabi31.github.io/test-scenario-prompts/) ·
+**Live demos** (download or open via Pages):
 [English dark demo (`catalog-service-demo.en.html`)](./examples/catalog-service-demo.en.html) ·
-[Persian RTL light demo (`catalog-service-demo.fa.html`)](./examples/catalog-service-demo.fa.html)
+[Persian RTL dark/light demo (`catalog-service-demo.fa.html`)](./examples/catalog-service-demo.fa.html)
 
 </div>
 
@@ -55,11 +57,11 @@ These docs and demos were created with AI assistance.
 
 In v1, the LLM had to rewrite the entire HTML/CSS/JS UI from scratch every time. **v2 separates the UI from the data:**
 
+- **Agent Skill packaging** lets you install the kit once and invoke it by description (standalone prompts are kept for tools without Skill support).
 - A **single pre-built HTML template** handles rendering, XSS escaping, RTL/LTR, numerals, themes, search, filters, persistence, and print styles.
 - The model writes **only a `schema: 2` JSON object** inside `<script type="application/json" id="tsp-data">`.
 - A **Python validator** verifies template integrity, unique hierarchical IDs, required section roles, banned vague phrases, and summary cross-references.
 - **Advanced prompts** ask which of 5 optional features to turn on (`source`, `priority`, `results`, `bugnotes`, `checklists`).
-- **Agent Skill packaging** lets you install the kit once and invoke it by description.
 
 See [CHANGELOG.md](./CHANGELOG.md) for the full list of fixes and migration notes.
 
@@ -90,17 +92,17 @@ This kit prevents all three by construction:
 
 ```text
 test-scenario-prompts/
+├── .nojekyll                                # GitHub Pages static marker
+├── index.html                               # GitHub Pages landing site (EN/FA, Dark/Light)
+├── site/
+│   ├── styles.css                           # Blueprint UI theme & responsive layout
+│   └── app.js                               # Interactive workbench, linter & configurator
 ├── assets/
 │   ├── screenshot-en-dark.png               # English dark-mode screenshot
 │   └── screenshot-fa-dark.png               # Persian RTL dark-mode screenshot
-├── prompts/
-│   ├── test-scenario-prompt.md              # EN base prompt
-│   ├── test-scenario-prompt-fa.md           # FA base prompt
-│   ├── test-scenario-prompt-advanced.md     # EN advanced prompt (asks 5 options)
-│   └── test-scenario-prompt-advanced-fa.md  # FA advanced prompt (asks 5 options)
 ├── skills/
 │   └── test-scenario-book/
-│       ├── SKILL.md                         # Agent Skill entry point
+│       ├── SKILL.md                         # Agent Skill entry point (primary)
 │       ├── assets/
 │       │   └── scenarios.template.html      # THE single standalone HTML template
 │       ├── scripts/
@@ -109,6 +111,11 @@ test-scenario-prompts/
 │           ├── rules.md                     # Generation rules (A–E, G, H)
 │           ├── data-format.md               # schema: 2 spec & I18N.en keys
 │           └── checklists.md                # API / Mobile / CLI / Library / Jobs / SSR
+├── prompts/                                 # Fallback copy-paste prompts (no Skill support)
+│   ├── test-scenario-prompt.md              # EN base prompt
+│   ├── test-scenario-prompt-fa.md           # FA base prompt
+│   ├── test-scenario-prompt-advanced.md     # EN advanced prompt (asks 5 options)
+│   └── test-scenario-prompt-advanced-fa.md  # FA advanced prompt (asks 5 options)
 ├── examples/
 │   ├── catalog-service-demo.en.html         # Complete EN dark demo (113 tests)
 │   ├── catalog-service-demo.fa.html         # Complete FA RTL light demo (113 tests)
@@ -127,21 +134,29 @@ Pick whichever workflow fits your tool:
 
 ### Option 1 — Agent Skill (recommended)
 
-Copy `skills/test-scenario-book/` into your agent's skills directory:
+Install with the cross-platform Agent Skills CLI:
 
-- **Antigravity (workspace):** `.agents/skills/test-scenario-book/`
-- **Antigravity (global):** `~/.gemini/config/skills/test-scenario-book/`
-- **Claude Code:** `.claude/skills/test-scenario-book/`
+```bash
+npx skills add sobhanrajabi31/test-scenario-prompts --skill test-scenario-book
+```
+
+Or copy `skills/test-scenario-book/` manually into your agent's skills directory:
+
+- **Antigravity:** `.agents/skills/test-scenario-book/` (global: `~/.gemini/config/skills/test-scenario-book/`)
+- **Claude Code:** `.claude/skills/test-scenario-book/` (global: `~/.claude/skills/test-scenario-book/`)
+- **Cursor:** `.cursor/skills/test-scenario-book/` (global: `~/.cursor/skills/test-scenario-book/`)
+- **Codex:** `.agents/skills/test-scenario-book/` (global: `~/.codex/skills/test-scenario-book/`)
+- **GitHub Copilot:** `.github/skills/test-scenario-book/`
 
 Then ask your agent: *"Build a manual QA scenario book for `src/auth/` and `src/api/`."* It will infer the stack, ask which advanced options you want, inject JSON into the template, and run `validate.py`.
 
-### Option 2 — Base prompt
+### Option 2 — Standalone base prompt (fallback)
 
-Open [prompts/test-scenario-prompt.md](./prompts/test-scenario-prompt.md) (or [Persian](./prompts/test-scenario-prompt-fa.md)), replace every `<<FILL: …>>` in `PROFILE`, point `Template file` at `skills/test-scenario-book/assets/scenarios.template.html`, and paste it into your coding agent.
+For chat interfaces or editors without Agent Skill support, open [prompts/test-scenario-prompt.md](./prompts/test-scenario-prompt.md) (or [Persian](./prompts/test-scenario-prompt-fa.md)), replace every `<<FILL: …>>` in `PROFILE`, point `Template file` at `skills/test-scenario-book/assets/scenarios.template.html`, and paste it into your coding agent.
 
-### Option 3 — Advanced prompt
+### Option 3 — Standalone advanced prompt (fallback)
 
-Use [prompts/test-scenario-prompt-advanced.md](./prompts/test-scenario-prompt-advanced.md) (or [Persian](./prompts/test-scenario-prompt-advanced-fa.md)). With `Advanced options: ask`, the agent pauses before reading any code and asks one multi-select question covering `source`, `priority`, `results`, `bugnotes`, and `checklists`.
+For tools without Skill support when you want the 5 optional features, use [prompts/test-scenario-prompt-advanced.md](./prompts/test-scenario-prompt-advanced.md) (or [Persian](./prompts/test-scenario-prompt-advanced-fa.md)). With `Advanced options: ask`, the agent pauses before reading any code and asks one multi-select question covering `source`, `priority`, `results`, `bugnotes`, and `checklists`.
 
 See [examples/filled-profile.example.md](./examples/filled-profile.example.md) for a completed `PROFILE`.
 

@@ -72,6 +72,7 @@ Apply every category that exists in the code; skip what does not apply, and neve
   - Checks tables: `| ID | ✔ | Action | Expectation |` (or `Input`) with `[ ]` in the `✔` column. Reference tables keep their own columns.
   - Notes under the table as blockquotes: `> ℹ️ 1.2.4 — …` / `> ⚠️` / `> 🔒`.
 - **Source documents:** carry over every table, note, and code block. Mark any behavior not confirmed in code as `decision`.
+- **Design quality (no AI slop):** keep outputs clean, restrained, and free of decorative clutter. Use the kit's ruled-ledger template as-is (no rounded SaaS card walls, drop shadows, gradient washes, dot-grid backdrops, ALL-CAPS labels, pill badges, UI emojis, or arrows on buttons), and limit `meta.palette` overrides to 1–2 hex colors from the project's own CSS.
 
 ## H. Final check and report
 

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Scenario Book</title>
+<meta name="description" content="An Agent Skill and standalone prompts that generate an offline, interactive HTML manual QA ledger directly from your codebase.">
+<meta property="og:title" content="Test Scenario Book">
+<meta property="og:description" content="Manual QA scenarios read straight from your code. One offline HTML ledger verified by Python.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/screenshot-en-dark.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2311161C'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23E8EDF2' stroke-width='4'/%3E%3Cpath d='M21 33l8 8 15-17' fill='none' stroke='%234CC38A' stroke-width='5' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./site/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-start">
+      <a class="brand" href="#top">
+        <span class="brand-stamp" aria-hidden="true"></span>
+        <span data-i18n="brand">Test Scenario Book</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#specimen" data-i18n="navSpecimen">Specimen</a>
+        <a href="#linter" data-i18n="navLinter">Linter</a>
+        <a href="#options" data-i18n="navOptions">Options</a>
+        <a href="#demos" data-i18n="navDemos">Demos</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
+      </nav>
+    </div>
+
+    <div class="topbar-end">
+      <button type="button" class="ctrl-btn" id="lang-toggle" data-i18n="langSwitch">فارسی</button>
+      <button type="button" class="ctrl-btn" id="theme-toggle">Dark</button>
+      <a class="ctrl-link" href="https://github.com/sobhanrajabi31/test-scenario-prompts" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Band 1: Masthead + Live Specimen Ledger -->
+  <section id="top" class="band band-hero">
+    <div class="container ledger-row">
+      <div class="col-margin masthead">
+        <h1 class="h1" data-i18n="heroTitle">Manual QA scenarios read straight from your code.</h1>
+        <p class="lead" data-i18n="heroLead">An Agent Skill with standalone prompts for chat tools. It reads your source files, writes a compact JSON data block into a fixed HTML template, and checks every expectation with Python.</p>
+        <div class="action-group">
+          <a class="btn btn-primary" href="./examples/catalog-service-demo.en.html" target="_blank" rel="noopener noreferrer" data-i18n="ctaEn">Open English demo</a>
+          <a class="btn btn-secondary" href="./examples/catalog-service-demo.fa.html" target="_blank" rel="noopener noreferrer" data-i18n="ctaFa">Open Persian demo</a>
+        </div>
+        <p class="jump-wrap"><a class="text-link" href="#install" data-i18n="ctaInstall">Jump to installation</a></p>
+      </div>
+
+      <div class="col-main" id="specimen">
+        <div class="sheet" aria-label="Interactive verification specimen">
+          <div class="sheet-bar">
+            <div class="specimen-tabs" role="tablist" aria-label="Specimen cases">
+              <button type="button" class="sp-tab is-active" role="tab" aria-selected="true" data-sp="auth"><code>1.2.7</code> <span data-i18n="spAuth">Auth guard</span></button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="refresh"><code>2.4.3</code> <span data-i18n="spRefresh">Silent refresh</span></button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="offline"><code>5.1.1</code> <span data-i18n="spOffline">Offline state</span></button>
+              <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp="xss"><code>3.2.4</code> <span data-i18n="spXss">XSS boundary</span></button>
+            </div>
+          </div>
+
+          <div class="sheet-subbar">
+            <div class="mode-switch" role="group" aria-label="Specimen wording mode">
+              <button type="button" class="mode-btn is-active" id="mode-judgeable" aria-pressed="true" data-i18n="modeJudgeable">Judgeable</button>
+              <button type="button" class="mode-btn" id="mode-vague" aria-pressed="false" data-i18n="modeVague">Vague version</button>
+            </div>
+            <span class="tally" id="sp-tally">0 of 4 stamped</span>
+          </div>
+
+          <div class="code-cell">
+            <div class="code-meta">
+              <code id="sp-file">src/Catalog.Api/Controllers/AuthController.cs:48-56</code>
+            </div>
+            <div class="code-grid" id="sp-code" aria-label="Source excerpt"></div>
+          </div>
+
+          <div class="verdict-cell" id="sp-verdict" data-state="">
+            <div class="verdict-top">
+              <div class="verdict-id-line">
+                <code class="sp-id" id="sp-id">1.2.7</code>
+                <span class="stamp-slot" id="sp-stamp" aria-live="polite"></span>
+              </div>
+              <div class="stamp-controls" id="sp-controls" role="group" aria-label="Stamp verdict">
+                <button type="button" class="stamp-btn" data-act="pass" aria-pressed="false" data-i18n="stPass">Pass</button>
+                <button type="button" class="stamp-btn" data-act="fail" aria-pressed="false" data-i18n="stFail">Fail</button>
+                <button type="button" class="stamp-btn" data-act="na" aria-pressed="false" data-i18n="stNa">N/A</button>
+              </div>
+            </div>
+
+            <div class="pair-grid" id="sp-judgeable-view">
+              <div>
+                <h3 class="cell-head" data-i18n="lblAction">Action</h3>
+                <p id="sp-action"></p>
+              </div>
+              <div>
+                <h3 class="cell-head" data-i18n="lblExpect">Expectation</h3>
+                <p id="sp-expect"></p>
+              </div>
+            </div>
+
+            <div class="vague-view" id="sp-vague-view" hidden>
+              <p class="redpen-line"><del id="sp-vague-text"></del></p>
+              <p class="redpen-note" id="sp-vague-why"></p>
+            </div>
+
+            <div class="margin-note" id="sp-note"></div>
+          </div>
+
+          <div class="sheet-progress" aria-hidden="true">
+            <span id="sp-progress-fill"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: Expectation Linter -->
+  <section id="linter" class="band">
+    <div class="container ledger-row">
+      <div class="col-margin">
+        <h2 class="h2" data-i18n="lintTitle">Check an expectation before a tester sees it.</h2>
+        <p class="muted" data-i18n="lintDesc">The Python validator rejects vague phrases in English and Persian so every row can be judged the same way by two different testers.</p>
+      </div>
+
+      <div class="col-main">
+        <div class="sheet">
+          <div class="sheet-pad">
+            <label class="field-label" for="val-input" data-i18n="lintLabel">Expectation text</label>
+            <textarea id="val-input" class="textarea" rows="3"></textarea>
+            <div class="preset-list" id="val-presets"></div>
+          </div>
+          <div class="result-cell" id="val-output" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Fixed Template + 5 Options -->
+  <section id="options" class="band">
+    <div class="container ledger-row">
+      <div class="col-margin">
+        <h2 class="h2" data-i18n="optTitle">The template stays untouched.</h2>
+        <p class="muted" data-i18n="optDesc">The agent writes only JSON inside the data block. Toggle the five optional features to inspect the generated configuration.</p>
+      </div>
+
+      <div class="col-main">
+        <div class="sheet options-sheet">
+          <div class="options-list" id="cfg-list"></div>
+          <div class="options-json-pane">
+            <div class="options-json-head">
+              <span data-i18n="optOutput">Generated configuration</span>
+              <span class="options-tally" id="cfg-count"></span>
+            </div>
+            <pre class="json-pre"><code id="cfg-json"></code></pre>
+            <p class="muted small" id="cfg-note"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: Verified Demos -->
+  <section id="demos" class="band">
+    <div class="container ledger-row">
+      <div class="col-margin">
+        <h2 class="h2" data-i18n="demoTitle">Two complete specimens, zero warnings.</h2>
+        <p class="muted" data-i18n="demoDesc">Both files run on the same template with 11 sections, 113 checkable rows, and 64 reference rows, validated with strict mode.</p>
+      </div>
+
+      <div class="col-main">
+        <div class="plates-grid">
+          <figure class="plate">
+            <a class="plate-img-link" href="./examples/catalog-service-demo.en.html" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/screenshot-en-dark.png" alt="English catalog-service verification book in dark mode" loading="lazy">
+            </a>
+            <figcaption class="plate-cap">
+              <div>
+                <strong data-i18n="demoEnName">English edition (left to right)</strong>
+                <span class="muted" data-i18n="demoEnMeta">113 scenarios, 64 reference rows</span>
+              </div>
+              <a class="text-link" href="./examples/catalog-service-demo.en.html" target="_blank" rel="noopener noreferrer" data-i18n="ctaEn">Open English demo</a>
+            </figcaption>
+          </figure>
+
+          <figure class="plate">
+            <a class="plate-img-link" href="./examples/catalog-service-demo.fa.html" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/screenshot-fa-dark.png" alt="Persian catalog-service verification book in dark mode" loading="lazy">
+            </a>
+            <figcaption class="plate-cap">
+              <div>
+                <strong data-i18n="demoFaName">Persian edition (right to left)</strong>
+                <span class="muted" data-i18n="demoFaMeta">Persian digits, ASCII IDs, normalized search</span>
+              </div>
+              <a class="text-link" href="./examples/catalog-service-demo.fa.html" target="_blank" rel="noopener noreferrer" data-i18n="ctaFa">Open Persian demo</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 5: Installation -->
+  <section id="install" class="band">
+    <div class="container ledger-row">
+      <div class="col-margin">
+        <h2 class="h2" data-i18n="instTitle">Install the skill</h2>
+        <p class="muted" data-i18n="instDesc">Works with the open Agent Skills specification. Pick your tool and copy the command.</p>
+      </div>
+
+      <div class="col-main">
+        <div class="sheet">
+          <div class="inst-tabs-wrap">
+            <div class="inst-tabs" role="tablist" aria-label="Installation tools">
+              <button type="button" class="inst-tab is-active" role="tab" aria-selected="true" data-inst="npx">npx skills</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="antigravity">Antigravity</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="claude">Claude Code</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="cursor">Cursor</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="codex">Codex</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="copilot">Copilot</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="prompts" data-i18n="tabPrompts">Prompts</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="validate" data-i18n="tabValidate">Validate</button>
+            </div>
+          </div>
+          <div class="inst-body" id="inst-body"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-id">Test Scenario Book, v2.0.0. MIT License.</p>
+    <nav class="footer-links" aria-label="Repository links">
+      <a href="https://github.com/sobhanrajabi31/test-scenario-prompts" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/sobhanrajabi31/test-scenario-prompts/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+      <a href="https://github.com/sobhanrajabi31/test-scenario-prompts/blob/main/README_FA.md" target="_blank" rel="noopener noreferrer">README_FA</a>
+      <a href="https://github.com/sobhanrajabi31/test-scenario-prompts/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG</a>
+      <a href="https://github.com/sobhanrajabi31/test-scenario-prompts/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="./site/app.js"></script>
+</body>
+</html>
