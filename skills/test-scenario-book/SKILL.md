@@ -1,5 +1,8 @@
 ---
 name: test-scenario-book
+license: MIT
+metadata:
+  version: "2.0.0"
 description: Builds a manual QA test-scenario book (standalone interactive HTML or Markdown) from a project's source code: judgeable Action/Expectation rows with stable IDs, pass/fail tracking, progress, search and filters. Use when the user asks for test scenarios, manual test cases, a QA checklist or a test plan derived from code.
 ---
 

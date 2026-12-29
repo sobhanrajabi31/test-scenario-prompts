@@ -1,0 +1,65 @@
+name: Release Skill
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g. v2.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate tag matches SKILL.md version & run strict validation
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+
+          tag = os.environ["TAG"]
+          assert re.match(r"^v\d+\.\d+\.\d+$", tag), f"Invalid tag format: {tag}"
+          expected_ver = tag[1:]
+
+          text = pathlib.Path("skills/test-scenario-book/SKILL.md").read_text(encoding="utf-8")
+          m = re.search(r'^  version:\s*"([^"]+)"\s*$', text, re.MULTILINE)
+          assert m and m.group(1) == expected_ver, f"SKILL.md version mismatch for tag {tag}"
+
+          assert "MIT License" in pathlib.Path("LICENSE").read_text(encoding="utf-8")
+          print(f"Verified release {tag}")
+          PY
+
+          python3 skills/test-scenario-book/scripts/validate.py skills/test-scenario-book/assets/scenarios.template.html --strict
+          python3 skills/test-scenario-book/scripts/validate.py examples/catalog-service-demo.en.html --strict
+          python3 skills/test-scenario-book/scripts/validate.py examples/catalog-service-demo.fa.html --strict
+
+          mkdir -p dist
+          zip -r "dist/test-scenario-book-${TAG}.zip" skills/test-scenario-book prompts LICENSE README.md README_FA.md CHANGELOG.md
+          tar -czf "dist/test-scenario-book-${TAG}.tar.gz" skills/test-scenario-book prompts LICENSE README.md README_FA.md CHANGELOG.md
+          (cd dist && sha256sum "test-scenario-book-${TAG}.zip" "test-scenario-book-${TAG}.tar.gz" > SHA256SUMS.txt)
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            "dist/test-scenario-book-${TAG}.zip" \
+            "dist/test-scenario-book-${TAG}.tar.gz" \
+            "dist/SHA256SUMS.txt" \
+            --title "Test Scenario Book $TAG" \
+            --generate-notes

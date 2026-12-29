@@ -1,0 +1,112 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate frontmatter, license, links, bidi isolates, prompt parity, and site
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          root = pathlib.Path(".")
+          skill_dir = root / "skills" / "test-scenario-book"
+          skill_md = skill_dir / "SKILL.md"
+          assert skill_md.is_file(), f"Missing {skill_md}"
+
+          text = skill_md.read_text(encoding="utf-8")
+          lines = text.splitlines()
+          assert len(lines) <= 400, f"SKILL.md too long: {len(lines)} lines"
+
+          m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.DOTALL)
+          assert m, "SKILL.md missing YAML frontmatter"
+          fm = m.group(1)
+
+          name_m = re.search(r"^name:\s*(\S+)\s*$", fm, re.MULTILINE)
+          assert name_m and name_m.group(1) == skill_dir.name, "Frontmatter name must match directory name"
+
+          lic_m = re.search(r"^license:\s*MIT\s*$", fm, re.MULTILINE)
+          assert lic_m, "Frontmatter license must be MIT"
+
+          ver_m = re.search(r'^  version:\s*"(\d+\.\d+\.\d+)"\s*$', fm, re.MULTILINE)
+          assert ver_m, "Frontmatter metadata.version must be quoted SemVer (e.g. \"2.0.0\")"
+
+          desc_m = re.search(r"^description:\s*(.+)$", fm, re.MULTILINE)
+          assert desc_m, "Frontmatter missing description"
+          desc = desc_m.group(1).strip()
+          assert 0 < len(desc) <= 1024, f"Description length out of bounds: {len(desc)}"
+
+          lic_file = root / "LICENSE"
+          assert lic_file.is_file(), "Missing LICENSE"
+          assert "MIT License" in lic_file.read_text(encoding="utf-8"), "LICENSE must be MIT License"
+
+          # Broken relative links
+          link_targets = [
+              root / "README.md",
+              root / "README_FA.md",
+              root / "CHANGELOG.md",
+              root / "index.html",
+              skill_md,
+              *sorted((skill_dir / "references").glob("*.md")),
+          ]
+          link_re = re.compile(r'(?:\]\((\./[^)#]+)|(?:href|src)="(\./[^"#]+)")')
+          for f in link_targets:
+              content = f.read_text(encoding="utf-8")
+              for g1, g2 in link_re.findall(content):
+                  rel = g1 or g2
+                  resolved = (f.parent / rel).resolve()
+                  assert resolved.exists(), f"Broken link in {f}: {rel} -> {resolved}"
+
+          # No invisible bidi isolate characters (U+2066..U+2069)
+          for p in sorted(root.rglob("*")):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.suffix.lower() not in (".md", ".html", ".py", ".js", ".css", ".yml", ".yaml", ".json", ".txt"):
+                  continue
+              txt = p.read_text(encoding="utf-8")
+              bad = [hex(ord(c)) for c in txt if 0x2066 <= ord(c) <= 0x2069]
+              assert not bad, f"Invisible bidi isolate(s) found in {p}: {len(bad)}"
+
+          # EN/FA prompt parity
+          def inspect_prompt(path):
+              t = path.read_text(encoding="utf-8")
+              parts = re.findall(r"^## ([0A-Z])\.", t, re.MULTILINE)
+              prof = re.search(r"## PROFILE\r?\n(.*?)\r?\n## ", t, re.DOTALL)
+              assert prof, f"Missing PROFILE section in {path}"
+              prof_lines = [ln for ln in prof.group(1).splitlines() if ln.startswith("- ")]
+              return parts, len(prof_lines)
+
+          assert inspect_prompt(root / "prompts/test-scenario-prompt.md") == inspect_prompt(root / "prompts/test-scenario-prompt-fa.md"), "Base prompt EN/FA parity mismatch"
+          assert inspect_prompt(root / "prompts/test-scenario-prompt-advanced.md") == inspect_prompt(root / "prompts/test-scenario-prompt-advanced-fa.md"), "Advanced prompt EN/FA parity mismatch"
+
+          # Landing page JS/HTML sanity
+          idx_html = (root / "index.html").read_text(encoding="utf-8")
+          app_js = (root / "site/app.js").read_text(encoding="utf-8")
+          ids_html = set(re.findall(r'id="([^"]+)"', idx_html))
+          ids_js = set(re.findall(r"getElementById\(['\"]([^'\"]+)['\"]\)", app_js))
+          missing_ids = sorted(ids_js - ids_html)
+          assert not missing_ids, f"site/app.js references missing HTML IDs: {missing_ids}"
+          assert app_js.count("{") == app_js.count("}"), "Unbalanced braces in site/app.js"
+          assert app_js.count("(") == app_js.count(")"), "Unbalanced parens in site/app.js"
+
+          print("All skill, link, prompt parity, and site checks passed!")
+          PY
+
+      - name: Validate template and demos (--strict)
+        run: |
+          python3 skills/test-scenario-book/scripts/validate.py skills/test-scenario-book/assets/scenarios.template.html --strict
+          python3 skills/test-scenario-book/scripts/validate.py examples/catalog-service-demo.en.html --strict
+          python3 skills/test-scenario-book/scripts/validate.py examples/catalog-service-demo.fa.html --strict
